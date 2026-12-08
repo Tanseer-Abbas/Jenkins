@@ -26,6 +26,8 @@ pipeline {
 
         stage('SonarCloud Analysis') {
             steps {
+                echo 'SonarCloud analysis started...'
+
                 sh '''
                     sonar-scanner \
                     -Dsonar.projectKey=$SONAR_PROJ_KEY \
@@ -35,6 +37,15 @@ pipeline {
                     -Dsonar.token=$SONAR_TOKEN
                 '''
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: Jenkins pipeline completed!'
+        }
+        failure {
+            echo 'FAILED: Check Jenkins Console Output.'
         }
     }
 }
