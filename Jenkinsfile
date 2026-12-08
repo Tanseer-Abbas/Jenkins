@@ -32,7 +32,6 @@ pipeline {
                           -Dsonar.organization=${SONAR_ORG} \
                           -Dsonar.sources=. \
                           -Dsonar.host.url=${SONAR_HOST_URL} \
-                          -Dsonar.login=${SONAR_TOKEN}
                     '''
                 }
             }
