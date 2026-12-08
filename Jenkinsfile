@@ -1,13 +1,14 @@
+```groovy
 pipeline {
     agent any
-    
+
     environment {
-        SONAR_TOKEN = credentials('sonarcloud-token')
+        SONAR_TOKEN = credentials('SONAR_TOKEN')
         SONAR_HOST_URL = 'https://sonarcloud.io'
         SONAR_ORG = 'tanseer472'
         SONAR_PROJ_KEY = 'tanseer472_jenkins'
     }
-    
+
     stages {
         stage('Checkout Code') {
             steps {
@@ -25,16 +26,16 @@ pipeline {
 
         stage('SonarCloud Analysis') {
             steps {
-                withSonarQubeEnv('SonarCloud') {
-                    sh '''
-                        sonar-scanner \
-                          -Dsonar.projectKey=${SONAR_PROJ_KEY} \
-                          -Dsonar.organization=${SONAR_ORG} \
-                          -Dsonar.sources=. \
-                          -Dsonar.host.url=${SONAR_HOST_URL} \
-                    '''
-                }
+                sh '''
+                    sonar-scanner \
+                      -Dsonar.projectKey=$SONAR_PROJ_KEY \
+                      -Dsonar.organization=$SONAR_ORG \
+                      -Dsonar.sources=. \
+                      -Dsonar.host.url=$SONAR_HOST_URL \
+                      -Dsonar.token=$SONAR_TOKEN
+                '''
             }
         }
     }
 }
+```
