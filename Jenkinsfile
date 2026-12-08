@@ -1,4 +1,4 @@
-```groovy
+
 pipeline {
     agent any
 
@@ -13,13 +13,13 @@ pipeline {
         stage('Checkout Code') {
             steps {
                 checkout scm
-                echo '✅ Code mil gaya!'
+                echo 'Code mil gaya!'
             }
         }
 
         stage('Build & Verify') {
             steps {
-                echo '✅ Build chal raha hai...'
+                echo 'Build chal raha hai...'
                 sh 'ls -la'
             }
         }
@@ -28,14 +28,13 @@ pipeline {
             steps {
                 sh '''
                     sonar-scanner \
-                      -Dsonar.projectKey=$SONAR_PROJ_KEY \
-                      -Dsonar.organization=$SONAR_ORG \
-                      -Dsonar.sources=. \
-                      -Dsonar.host.url=$SONAR_HOST_URL \
-                      -Dsonar.token=$SONAR_TOKEN
+                    -Dsonar.projectKey=$SONAR_PROJ_KEY \
+                    -Dsonar.organization=$SONAR_ORG \
+                    -Dsonar.sources=. \
+                    -Dsonar.host.url=$SONAR_HOST_URL \
+                    -Dsonar.token=$SONAR_TOKEN
                 '''
             }
         }
     }
 }
-```
