@@ -3,23 +3,22 @@ pipeline {
     agent any
 
     environment {
-        SONAR_TOKEN = credentials('SONAR_TOKEN')
         SONAR_HOST_URL = 'https://sonarcloud.io'
-        SONAR_ORG = 'tanseer472'
-        SONAR_PROJ_KEY = 'tanseer472_jenkins'
+        SONAR_ORG = 'Tanseer-Abbas'
+        SONAR_PROJ_KEY = 'Tanseer-Abbas_Jenkins'
     }
 
     stages {
         stage('Checkout Code') {
             steps {
                 checkout scm
-                echo 'Code mil gaya!'
+                echo 'Code checkout successful!'
             }
         }
 
         stage('Build & Verify') {
             steps {
-                echo 'Build chal raha hai...'
+                echo 'Build and verification started...'
                 sh 'ls -la'
             }
         }
@@ -28,14 +27,21 @@ pipeline {
             steps {
                 echo 'SonarCloud analysis started...'
 
-                sh '''
-                    sonar-scanner \
-                    -Dsonar.projectKey=$SONAR_PROJ_KEY \
-                    -Dsonar.organization=$SONAR_ORG \
-                    -Dsonar.sources=. \
-                    -Dsonar.host.url=$SONAR_HOST_URL \
-                    -Dsonar.token=$SONAR_TOKEN
-                '''
+                withCredentials([
+                    string(
+                        credentialsId: 'SONAR_TOKEN',
+                        variable: 'SONAR_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        sonar-scanner \
+                        -Dsonar.projectKey=$SONAR_PROJ_KEY \
+                        -Dsonar.organization=$SONAR_ORG \
+                        -Dsonar.sources=. \
+                        -Dsonar.host.url=$SONAR_HOST_URL \
+                        -Dsonar.token=$SONAR_TOKEN
+                    '''
+                }
             }
         }
     }
