@@ -1,12 +1,10 @@
-
 pipeline {
     agent any
 
     environment {
-    SONAR_HOST_URL = 'https://sonarcloud.io'
-    SONAR_ORG = 'tanseer-abbas'
-    SONAR_PROJ_KEY = 'Tanseer-Abbas_Jenkins'
-}
+        SONAR_HOST_URL = 'https://sonarcloud.io'
+        SONAR_ORG = 'tanseer-abbas'
+        SONAR_PROJ_KEY = 'Tanseer-Abbas_Jenkins'
     }
 
     stages {
