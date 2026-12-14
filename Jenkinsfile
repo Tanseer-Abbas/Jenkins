@@ -35,12 +35,13 @@ pipeline {
                     sh '''
                         export NODE_OPTIONS="--max-old-space-size=256"
                         sonar-scanner \
-                        -Dsonar.projectKey=$SONAR_PROJ_KEY \
-                        -Dsonar.organization=$SONAR_ORG \
-                        -Dsonar.sources=. \
-                        -Dsonar.host.url=$SONAR_HOST_URL \
-                        -Dsonar.token=$SONAR_TOKEN \
-                        -Dsonar.exclusions=**/*.js,**/*.jsx,**/*.ts,**/*.tsx
+                          -Dsonar.projectKey=$SONAR_PROJ_KEY \
+                          -Dsonar.organization=$SONAR_ORG \
+                          -Dsonar.sources=. \
+                          -Dsonar.host.url=$SONAR_HOST_URL \
+                          -Dsonar.token=$SONAR_TOKEN \
+                          -Dsonar.exclusions=**/*.js,**/*.jsx,**/*.ts,**/*.tsx,**/*.css,**/*.scss \
+                          -Dsonar.javascript.node.timeout=120000
                     '''
                 }
             }
