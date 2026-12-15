@@ -1,78 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Simple Website</title>
-    <style>
-        /* Basic CSS to make the page look clean */
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            color: #333;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awan Motors | Trusted Car Showroom &amp; Dealership</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="https://cloudflare.com" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0B0F19',
+              card: '#131A2A',
+              accent: '#E11D48',
+              accentHover: '#BE123C',
+              gold: '#F59E0B'
+            }
+          }
         }
-        header {
-            background: #2c3e50;
-            color: #fff;
-            padding: 1rem 0;
-            text-align: center;
-        }
-        nav a {
-            color: #fff;
-            margin: 0 15px;
-            text-decoration: none;
-        }
-        main {
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-        footer {
-            text-align: center;
-            padding: 15px;
-            background: #f4f4f4;
-            margin-top: 40px;
-            font-size: 0.9em;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F8FAFC;
+    }
+    .hero-bg {
+      background-image: linear-gradient(to right, rgba(11, 15, 25, 0.92), rgba(11, 15, 25, 0.65)),
+                        url('https://unsplash.com');
+      background-size: cover;
+      background-position: center;
+    }
+    input[type="range"] {
+      accent-color: #E11D48;
+    }
+  </style>
 </head>
-<body>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
 
-    <header>
-        <h1>Welcome to My Website</h1>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
+  <header class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-brand-accent flex items-center justify-center text-white text-xl shadow-lg shadow-brand-accent/30 group-hover:scale-105 transition">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <div>
+            <span class="font-heading font-extrabold text-xl tracking-wider text-white block leading-none">AWAN <span class="text-brand-accent">MOTORS</span></span>
+            <span class="text-[11px] uppercase tracking-widest text-slate-400">Premium Auto Showroom</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+          <a href="#home" class="hover:text-white transition">Home</a>
+          <a href="#inventory" class="hover:text-white transition">Inventory</a>
+          <a href="#services" class="hover:text-white transition">Services</a>
+          <a href="#calculator" class="hover:text-white transition">EMI Calculator</a>
+          <a href="#about" class="hover:text-white transition">About Us</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
         </nav>
-    </header>
 
-    <main>
-        <section id="about">
-            <h2>About Me</h2>
-            <p>Hello! This is a simple webpage built using basic HTML and CSS. You can edit this text to introduce yourself or your business.</p>
-        </section>
+        <div class="hidden md:flex items-center gap-4">
+          <button onclick="openBookingModal('General Test Drive')" class="bg-brand-accent hover:bg-brand-accentHover text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition shadow-lg shadow-brand-accent/25 cursor-pointer">
+            Book a Test Drive
+          </button>
+        </div>
 
-        <section id="services">
-            <h2>What I Do</h2>
-            <ul>
-                <li>Web Design</li>
-                <li>Content Creation</li>
-                <li>Consulting</li>
-            </ul>
-        </section>
+        <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white text-2xl focus:outline-none">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
 
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>Reach out via email at <a href="mailto:example@email.com">example@email.com</a>.</p>
-        </section>
-    </main>
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-card border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+      <a href="#home" class="block py-2 text-slate-300 hover:text-white font-medium">Home</a>
+      <a href="#inventory" class="block py-2 text-slate-300 hover:text-white font-medium">Inventory</a>
+      <a href="#services" class="block py-2 text-slate-300 hover:text-white font-medium">Services</a>
+      <a href="#calculator" class="block py-2 text-slate-300 hover:text-white font-medium">EMI Calculator</a>
+      <a href="#about" class="block py-2 text-slate-300 hover:text-white font-medium">About Us</a>
+      <a href="#contact" class="block py-2 text-slate-300 hover:text-white font-medium">Contact</a>
+      <button onclick="openBookingModal('General Test Drive')" class="w-full mt-2 bg-brand-accent text-white font-semibold py-2.5 rounded-lg">
+        Book a Test Drive
+      </button>
+    </div>
+  </header>
 
-    <footer>
-        <p>&copy; 2026 My Simple Website. All rights reserved.</p>
-    </footer>
+  <section id="home" class="hero-bg relative min-h-[85vh] flex items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/15 border border-brand-accent/30 text-brand-accent text-xs font-semibold uppercase tracking-wider mb-6">
+          <i class="fa-solid fa-shield-halved"></i> 100% Certified &amp; Verified Vehicles
+        </span>
+        <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
+          Drive Your Dream Car Home Today
+        </h1>
+        <p class="text-slate-300 text-lg sm:text-xl mb-8 leading-relaxed">
+          Welcome to <strong class="text-white">Awan Motors</strong>. Discover inspected local and imported vehicles with transparent pricing, verified auction sheets, and hassle-free financing.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#inventory" class="bg-brand-accent hover:bg-brand-accentHover text-white font-semibold px-7 py-3.5 rounded-lg transition shadow-lg shadow-brand-accent/30 flex items-center gap-2">
+            Browse Inventory <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-600 font-semibold px-7 py-3.5 rounded-lg transition flex items-center gap-2">
+            <i class="fa-solid fa-tag text-brand-gold"></i> Sell or Trade Your Car
+          </a>
+        </div>
+      </div>
 
-</body>
-</html>
+      <div class="mt-14 bg-brand-card/95 backdrop-blur-md border border-slate-800 p-5 rounded-2xl shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 uppercase font-semibold mb-1.5">Search Make / Model</label>
+            <input type="text" id="hero-search" placeholder="e.g. Civic, Land Cruiser..." class="w-full bg-brand-dark border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-accent">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 uppercase font-semibold mb-1.5">Body Type</label>
+            <select id="hero-type" class="w-full bg-brand-dark border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-accent">
+              <option value="All">All Body Types</option>
+              <option value="SUV">SUV / Crossover</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="Luxury">Luxury</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 uppercase font-semibold mb-1.5">Max Budget (PKR)</label>
+            <select id="hero-price" class="w-full bg-brand-dark border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-accent">
+              <option value="999999999">Any Budget</option>
+              <option value="5000000">Up to 50 Lacs</option>
+              <option value="10000000">Up to 1 Crore</option>
+              <option value="20000000">Up to 2 Crore</option>
+              <option value="50000000">Up to 5 Crore</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button onclick="applyHeroFilter()" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-semibold py-2.5 px-6 rounded-lg transition cursor-pointer flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i> Find Cars
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inventory" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <div>
+        <span class="text-brand-accent font-semibold text-sm uppercase tracking-wider">Our Collection</span>
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mt-1">Featured Showroom Inventory</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="category-tabs">
+        <button onclick="filterCategory('All')" class="cat-btn active bg-brand-accent text-white px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer">All</button>
+        <button onclick="filterCategory('SUV')" class="cat-btn bg-brand-card hover:bg-slate-800 text-slate-300 px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer border border-slate-800">SUV</button>
+        <button onclick="filterCategory('Sedan')" class="cat-btn bg-brand-card hover:bg-slate-800 text-slate-300 px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer border border-slate-800">Sedan</button>
+        <button onclick="filterCategory('Hatchback')" class="cat-btn bg-brand-card hover:bg-slate-800 text-slate-300 px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer border border-slate-800">Hatchback</button>
+        <button onclick="filterCategory('Luxury')" class="cat-btn bg-brand-card hover:bg-slate-800 text-slate-300 px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer border border-slate-800">Luxury</button>
+      </div>
+    </div>
+
